@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: smartsaldo-api
+  datasource:
+    url: jdbc:mysql://localhost:3306/smartsaldo?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Sao_Paulo
+    username: root
+    password: neto23
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:change-this-secret-to-a-long-random-production-secret-123456789}
+    expiration-minutes: 120

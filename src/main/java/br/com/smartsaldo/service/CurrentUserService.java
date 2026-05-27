@@ -1,0 +1,20 @@
+package br.com.smartsaldo.service;
+
+import br.com.smartsaldo.domain.Usuario;
+import br.com.smartsaldo.security.UserPrincipal;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.stereotype.Service;
+
+@Service
+public class CurrentUserService {
+
+    public Usuario get() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        return ((UserPrincipal) authentication.getPrincipal()).getUsuario();
+    }
+
+    public Long id() {
+        return get().getId();
+    }
+}
